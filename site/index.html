@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>THE SUTRA OF INTELLIGENCE — an uncertain archive</title>
+<meta name="description" content="一个可以互动的书：十八幅页面在不确定的空间里漂浮、靠近、变清晰。你的声音也会成为档案的一部分。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <div class="eyebrow">
+      <span>An uncertain archive</span>
+      <span>一个不确定的档案</span>
+      <span>Risograph · 18 plates</span>
+    </div>
+    <h1 class="cover-title">
+      <span class="solid">THE SUTRA OF</span>
+      <span class="outline">INTELLIGENCE</span>
+    </h1>
+    <p class="cover-sub">On the origin of knowledge and the path to artificial enlightenment</p>
+    <p class="cover-sub-zh">论知识的起源，以及通往人工觉悟之路</p>
+    <button class="enter" id="enterBtn">Enter the archive · 进入档案</button>
+    <p class="intro-hint">拖拽穿越碎片 · 点击任意一页阅读 · 你留下的声音会进入这个档案</p>
+  </div>
+  <div class="intro-meta" id="enterMeta">18 PLATES · 5 CHAPTERS · N=? VOICES</div>
+</div>
+
+<!-- ============ FIELD ============ -->
+<div id="stage">
+  <canvas id="threads"></canvas>
+  <div id="world"></div>
+</div>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<!-- ============ HUD ============ -->
+<div class="hud" id="hud">
+  <div class="hud-top">
+    <div class="brand">
+      The Sutra of Intelligence
+      <small>An uncertain archive · 不确定档案</small>
+    </div>
+    <div class="hud-tools">
+      <button class="tool tool--solid" id="voiceBtn">+ Add your voice</button>
+      <button class="tool" id="driftBtn">Drift</button>
+      <button class="tool tool--opt" id="aboutBtn">About</button>
+    </div>
+  </div>
+
+  <div class="hintline" id="hintline">
+    拖拽穿过档案，或点击下方的章节
+    <em>Drag to wander · click a fragment · arrow keys to pan</em>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="rail" id="rail"></div>
+    <div class="readout">
+      READ <b id="readNum">00 / 18</b> &nbsp;·&nbsp; VOICES <b id="voiceNum">0</b>
+      <div class="bar"><i id="readBar" style="width:0%"></i></div>
+      <span class="posline">POS <span id="coords">0.00 / 0.00</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ READER ============ -->
+<div class="reader" id="reader">
+  <button class="reader-close" id="readerClose" aria-label="Close">✕</button>
+
+  <div class="reader-page">
+    <img id="readerImg" alt="">
+    <div id="readerVoice" class="reader-voice"></div>
+    <div class="lens-hint" id="lensHint">拖拽移动 · 滚轮缩放 · 看红线围住了什么</div>
+  </div>
+
+  <aside class="reader-panel">
+    <div class="rp-ch" id="rpCh">CHAPTER</div>
+    <h2 class="rp-title" id="rpTitle">TITLE</h2>
+    <div class="rp-zh" id="rpZh">中文</div>
+    <div class="rp-plate" id="rpPlate">PLATE</div>
+    <div class="rp-rule"></div>
+    <div class="rp-lang">
+      <button data-lang="en" class="on">EN</button>
+      <span>·</span>
+      <button data-lang="zh">中文</button>
+    </div>
+
+    <div class="rp-body" id="rpBody"></div>
+    <div class="rp-note" id="rpNote"></div>
+
+    <div class="rp-actions">
+      <button class="tool" id="lensBtn" style="display:none">MAGNIFY · 放大</button>
+    </div>
+
+    <div class="rp-nav" id="rpNav">
+      <button class="navbtn" id="prevBtn">← prev</button>
+      <span class="rp-count" id="rpCount">01 / 18</span>
+      <button class="navbtn" id="nextBtn">next →</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ VOICE DRAWER ============ -->
+<div class="drawer" id="drawer">
+  <h3>Add your voice</h3>
+  <div class="dzh">留下你的声音 · 它会成为下一页碎片</div>
+  <div class="prompt" id="dPrompt"><em>What do you ask it?</em>你会问它什么？</div>
+  <textarea id="voiceText" maxlength="180" placeholder="一句话就够。它会被放大、漂浮、被下一个人读到。"></textarea>
+  <div class="drow">
+    <span class="dcount" id="dCount">0 VOICES IN THIS ARCHIVE</span>
+    <button class="tool tool--solid" id="voiceSubmit">Submit · 放入档案</button>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="about" id="about">
+  <div class="about-card">
+    <button class="about-close" id="aboutClose" aria-label="Close">✕</button>
+    <h3>An uncertain archive</h3>
+    <div class="azh">一个不确定的档案 · 使用说明</div>
+    <p>这不是一本可以“翻完”的书。十八幅页面散置在一个没有页码顺序的空间里：靠近时变清晰，远离时变模糊——阅读的路径由你拖动、停顿、回望的轨迹决定。</p>
+    <p>参考 Olafur Eliasson 的线上作品 <i>Your uncertain archive</i>：档案不是堆积过去的仓库，而是一台持续生成新关系的机器。本作把这个逻辑用在《THE SUTRA OF INTELLIGENCE》上——一本关于 AI、信任与“AI 作为宗教”的 risograph 书。</p>
+    <p class="en">Navigation: drag / scroll / arrow keys · click any plate to read · MAGNIFY on plate 16 opens the annotated detail · your own voice joins the field.</p>
+    <div class="keys">
+      <kbd>拖拽</kbd><span>移动视角</span>
+      <kbd>点击</kbd><span>打开一页 / 放大阅读</span>
+      <kbd>← →</kbd><span>在阅读视图里翻页</span>
+      <kbd>ESC</kbd><span>返回档案</span>
+    </div>
+    <div class="credit">
+      Source book: THE SUTRA OF INTELLIGENCE — On the Origin of Knowledge and the Path to Artificial Enlightenment · 18 risograph plates<br>
+      Spatial interaction after “Your uncertain archive” (Studio Olafur Eliasson, 2014)<br>
+      Built as a single-page interactive edition · Anton / Archivo / IBM Plex Mono
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

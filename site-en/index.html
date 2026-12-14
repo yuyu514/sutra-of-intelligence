@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>THE SUTRA OF INTELLIGENCE — an uncertain archive</title>
+<meta name="description" content="An interactive book: eighteen plates float in an uncertain space, sharpening as you come closer. The voice you leave becomes part of the archive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <div class="eyebrow">
+      <span>An uncertain archive</span>
+      <span>Risograph · 18 plates</span>
+    </div>
+    <h1 class="cover-title">
+      <span class="solid">THE SUTRA OF</span>
+      <span class="outline">INTELLIGENCE</span>
+    </h1>
+    <p class="cover-sub">On the origin of knowledge and the path to artificial enlightenment</p>
+    <button class="enter" id="enterBtn">Enter the archive</button>
+    <p class="intro-hint">Drag through the fragments · click any page to read · the voice you leave joins this archive</p>
+  </div>
+  <div class="intro-meta" id="enterMeta">18 PLATES · 5 CHAPTERS · N=? VOICES</div>
+</div>
+
+<!-- ============ FIELD ============ -->
+<div id="stage">
+  <canvas id="threads"></canvas>
+  <div id="world"></div>
+</div>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<!-- ============ HUD ============ -->
+<div class="hud" id="hud">
+  <div class="hud-top">
+    <div class="brand">
+      The Sutra of Intelligence
+      <small>An uncertain archive</small>
+    </div>
+    <div class="hud-tools">
+      <button class="tool tool--solid" id="voiceBtn">+ Add your voice</button>
+      <button class="tool" id="driftBtn">Drift</button>
+      <button class="tool tool--opt" id="aboutBtn">About</button>
+    </div>
+  </div>
+
+  <div class="hintline" id="hintline">
+    Drag to wander, or pick a chapter below
+    <em>Click a plate to read · scroll to zoom</em>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="rail" id="rail"></div>
+    <div class="readout">
+      READ <b id="readNum">00 / 18</b> &nbsp;·&nbsp; VOICES <b id="voiceNum">0</b>
+      <div class="bar"><i id="readBar" style="width:0%"></i></div>
+      <span class="posline">POS <span id="coords">0.00 / 0.00</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ READER ============ -->
+<div class="reader" id="reader">
+  <button class="reader-close" id="readerClose" aria-label="Close">✕</button>
+
+  <div class="reader-page">
+    <img id="readerImg" alt="">
+    <div id="readerVoice" class="reader-voice"></div>
+    <div class="lens-hint" id="lensHint">Drag to move · scroll to zoom · see what the red line circles</div>
+  </div>
+
+  <aside class="reader-panel">
+    <div class="rp-ch" id="rpCh">CHAPTER</div>
+    <h2 class="rp-title" id="rpTitle">TITLE</h2>
+    <div class="rp-plate" id="rpPlate">PLATE</div>
+    <div class="rp-rule"></div>
+
+    <div class="rp-body" id="rpBody"></div>
+    <div class="rp-note" id="rpNote"></div>
+
+    <div class="rp-actions">
+      <button class="tool" id="lensBtn" style="display:none">MAGNIFY</button>
+    </div>
+
+    <div class="rp-nav" id="rpNav">
+      <button class="navbtn" id="prevBtn">← prev</button>
+      <span class="rp-count" id="rpCount">01 / 18</span>
+      <button class="navbtn" id="nextBtn">next →</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ VOICE DRAWER ============ -->
+<div class="drawer" id="drawer">
+  <h3>Add your voice</h3>
+  <div class="dzh">Your voice becomes the next fragment</div>
+  <div class="prompt" id="dPrompt"><em>What do you ask it?</em></div>
+  <textarea id="voiceText" maxlength="180" placeholder="One sentence is enough. It will be enlarged, floated, read by whoever comes next."></textarea>
+  <div class="drow">
+    <span class="dcount" id="dCount">0 VOICES IN THIS ARCHIVE</span>
+    <button class="tool tool--solid" id="voiceSubmit">Submit</button>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="about" id="about">
+  <div class="about-card">
+    <button class="about-close" id="aboutClose" aria-label="Close">✕</button>
+    <h3>An uncertain archive</h3>
+    <div class="azh">Instructions</div>
+    <p>This is not a book you can finish. Eighteen plates are scattered in a space with no page order: they sharpen as you approach and blur as you leave — the path through them is drawn by where you drag, where you pause, where you look back.</p>
+    <p>The spatial logic follows Olafur Eliasson’s online work <i>Your uncertain archive</i>, in which an archive is not a warehouse of the past but a machine that keeps producing new relationships. That logic is applied here to <i>The Sutra of Intelligence</i> — a risograph book about AI, trust, and “AI as religion”.</p>
+    <p class="en">Navigation: drag / scroll / arrow keys · click any plate to read · MAGNIFY on plate 16 opens the annotated detail · your own voice joins the field.</p>
+    <div class="keys">
+      <kbd>Drag</kbd><span>move through the field</span>
+      <kbd>Click</kbd><span>open a plate</span>
+      <kbd>← →</kbd><span>turn pages while reading</span>
+      <kbd>ESC</kbd><span>return to the archive</span>
+    </div>
+    <div class="credit">
+      Source book: THE SUTRA OF INTELLIGENCE — On the Origin of Knowledge and the Path to Artificial Enlightenment · 18 risograph plates<br>
+      Spatial interaction after “Your uncertain archive” (Studio Olafur Eliasson, 2014)<br>
+      Built as a single-page interactive edition · Anton / Archivo / IBM Plex Mono
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
